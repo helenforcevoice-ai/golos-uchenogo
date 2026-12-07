@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Голос ученого — профиль публичного голоса за две минуты</title>
+<meta name="description" content="Оцените свой публичный голос по семи критериям за две минуты и увидите профиль, сильную сторону и следующий шаг">
+<meta name="author" content="Безгласная Елена Алексеевна">
+<meta name="theme-color" content="#2C1A0E">
+<link rel="canonical" href="https://helenforcevoice-ai.github.io/golos-uchenogo/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Голос ученого — профиль публичного голоса">
+<meta property="og:description" content="Семь критериев и две минуты: ваш профиль, сильная сторона и следующий шаг">
+<meta property="og:url" content="https://helenforcevoice-ai.github.io/golos-uchenogo/">
+<meta property="og:image" content="https://helenforcevoice-ai.github.io/golos-uchenogo/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Голос ученого — профиль публичного голоса">
+<meta name="twitter:description" content="Семь критериев и две минуты: ваш профиль, сильная сторона и следующий шаг">
+<meta name="twitter:image" content="https://helenforcevoice-ai.github.io/golos-uchenogo/og.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%232C1A0E'/><text y='.85em' x='.14em' font-size='80' fill='%23B8933A'>%D0%93</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&display=swap">
+<style>
+:root{
+  --c-bg:#F0EAD8;--c-bg-card:#F7F2E6;--c-bg-field:#FDFAF4;
+  --c-dark:#2C1A0E;--c-dark-hover:#3D2410;
+  --c-gold:#B8933A;--c-gold-mid:#C9A96E;--c-gold-light:#DDD0B0;
+  --c-gold-dim:rgba(184,147,58,.4);--c-gold-hover:rgba(184,147,58,.12);
+  --c-brown:#6B4C2A;
+  --c-text:#3D2810;--c-text-muted:rgba(61,40,16,.65);--c-text-dim:rgba(61,40,16,.45);
+  --c-on-dark:rgba(240,234,216,.95);--c-on-dark-mid:rgba(240,234,216,.65);
+  --c-border:rgba(44,26,14,.15);--c-surface:rgba(44,26,14,.06);
+  --radius-sm:4px;--radius-md:6px;--radius-lg:12px;
+  --shadow:0 2px 16px rgba(44,26,14,.08);
+  --font:"PT Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--c-bg);color:var(--c-text);font:400 16px/1.5 var(--font)}
+a{color:var(--c-brown)}
+a:hover{color:var(--c-dark)}
+:focus-visible{outline:2px solid var(--c-gold);outline-offset:2px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+.hero{background:var(--c-dark);color:var(--c-on-dark);border-radius:0 0 var(--radius-lg) var(--radius-lg)}
+.hero .wrap{padding-top:40px;padding-bottom:40px;display:grid;gap:24px;align-items:center}
+.hero h1{margin:0 0 12px;font-size:clamp(2rem,6vw,3rem);line-height:1.1;font-weight:700;letter-spacing:-.01em}
+.hero h1 span{color:var(--c-gold)}
+.hero p{margin:0 0 24px;font-size:1.125rem;color:var(--c-on-dark-mid);max-width:34rem}
+.hero .note{margin:12px 0 0;font-size:.85rem;color:var(--c-on-dark-mid)}
+.hero-mark{display:none}
+@media (min-width:760px){.hero .wrap{grid-template-columns:1.3fr 1fr;padding-top:56px;padding-bottom:56px}.hero-mark{display:block;justify-self:end;width:240px;height:240px}}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 20px;border-radius:var(--radius-md);font:700 1rem/1 var(--font);text-decoration:none;cursor:pointer;border:1px solid var(--c-gold);background:transparent;color:var(--c-brown);transition:background .15s}
+.btn:hover{background:var(--c-gold-hover);color:var(--c-dark)}
+.btn-primary{background:var(--c-gold);color:var(--c-dark);border-color:var(--c-gold)}
+.btn-primary:hover{background:var(--c-gold-mid);color:var(--c-dark)}
+.hero .btn-primary{color:var(--c-dark)}
+
+main{padding:32px 0 48px}
+.tool{display:grid;gap:20px}
+@media (min-width:900px){.tool{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}}
+.card{background:var(--c-bg-card);border:1px solid var(--c-border);border-radius:var(--radius-lg);box-shadow:var(--shadow)}
+.chart-card{position:sticky;top:0;z-index:2;padding:12px 12px 10px}
+@media (min-width:900px){.chart-card{top:16px;padding:20px}}
+.chart-head{display:flex;justify-content:center;margin-bottom:4px}
+@media (min-width:900px){.chart-head{justify-content:flex-start}}
+.seg{display:inline-flex;border:1px solid var(--c-border);border-radius:var(--radius-md);background:var(--c-bg-field);padding:2px}
+.seg button{border:0;background:transparent;font:700 .9rem/1 var(--font);color:var(--c-text-muted);padding:9px 12px;border-radius:var(--radius-sm);cursor:pointer;min-height:36px}
+.seg button[aria-pressed="true"]{background:var(--c-dark);color:var(--c-on-dark)}
+.legend{display:flex;justify-content:center;gap:16px;font-size:.85rem;color:var(--c-text-muted);margin-top:2px}
+.legend[hidden]{display:none}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:18px;height:0;border-top:3px solid var(--c-gold);display:inline-block}
+.sw.goal{border-top:2px dashed var(--c-brown)}
+.radar{display:block;width:100%;height:auto;max-height:min(34vh,360px);margin:0 auto}
+@media (min-width:900px){.radar{max-height:460px}}
+.radar .ring{fill:none;stroke:var(--c-gold-light);stroke-width:1}
+.radar .ring-outer{stroke:var(--c-gold-mid)}
+.radar .spoke{stroke:var(--c-gold-light);stroke-width:1}
+.radar .lbl{font:700 15px var(--font);fill:var(--c-text);cursor:pointer}
+.radar .lbl.active{fill:var(--c-gold)}
+.radar .now{fill:rgba(184,147,58,.28);stroke:var(--c-gold);stroke-width:2.5;stroke-linejoin:round}
+.radar .goal{fill:none;stroke:var(--c-brown);stroke-width:2;stroke-dasharray:6 5;stroke-linejoin:round}
+.radar .dot{fill:var(--c-gold);stroke:var(--c-bg-card);stroke-width:2}
+.chart-hint{margin:2px 0 0;font-size:.85rem;color:var(--c-text-muted);text-align:center}
+.chart-hint:empty{display:none}
+
+.sliders{padding:8px 16px}
+@media (min-width:900px){.sliders{padding:8px 20px}}
+.sl{padding:16px 0;border-top:1px solid var(--c-border)}
+.sl:first-child{border-top:0}
+.sl-top{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.sl-name{font-weight:700;font-size:1.05rem;margin:0}
+.sl-val{font-weight:700;color:var(--c-gold);font-variant-numeric:tabular-nums;white-space:nowrap}
+.sl-desc{margin:0;color:var(--c-text)}
+.sl-goal{margin:4px 0 0;font-size:.875rem;color:var(--c-text-muted)}
+.sl-goal[hidden]{display:none}
+input[type=range]:focus-visible{outline-offset:0;border-radius:var(--radius-md)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;margin:2px 0;background:transparent;cursor:pointer;touch-action:pan-y}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(to right,var(--c-gold) 0 var(--fill,0%),var(--c-gold-light) var(--fill,0%) 100%)}
+input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:var(--c-gold-light)}
+input[type=range]::-moz-range-progress{height:6px;border-radius:3px;background:var(--c-gold)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-10px;border-radius:50%;background:var(--c-dark);border:3px solid var(--c-gold)}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--c-dark);border:3px solid var(--c-gold)}
+body.mode-goal input[type=range]::-webkit-slider-runnable-track{background:linear-gradient(to right,var(--c-brown) 0 var(--fill,0%),var(--c-gold-light) var(--fill,0%) 100%)}
+body.mode-goal input[type=range]::-moz-range-progress{background:var(--c-brown)}
+body.mode-goal input[type=range]::-webkit-slider-thumb{border-color:var(--c-brown)}
+body.mode-goal input[type=range]::-moz-range-thumb{border-color:var(--c-brown)}
+
+.result{margin-top:20px;padding:20px}
+.result h2{margin:0 0 16px;font-size:1.5rem}
+.res-grid{display:grid;gap:16px}
+@media (min-width:700px){.res-grid{grid-template-columns:1fr 1fr}}
+.res-item h3{margin:0 0 4px;font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:var(--c-text-muted)}
+.res-item p{margin:0;font-size:1.05rem}
+.res-item .axis{display:block;font-weight:700;margin-bottom:2px}
+.actions{display:grid;gap:10px;margin-top:20px}
+@media (min-width:560px){.actions{display:flex;flex-wrap:wrap}}
+.status{margin:12px 0 0;font-size:.9rem;color:var(--c-text-muted)}
+.status:empty{display:none}
+.research .btn{width:100%}
+@media (min-width:560px){.research .btn{width:auto}}
+
+.research{margin-top:20px;padding:20px;display:grid;gap:12px}
+.research h2{margin:0;font-size:1.25rem}
+.research p{margin:0;color:var(--c-text-muted)}
+
+details.method{margin-top:20px;padding:0}
+details.method summary{cursor:pointer;list-style:none;padding:18px 20px;font-weight:700;font-size:1.1rem;display:flex;justify-content:space-between;align-items:center}
+details.method summary::-webkit-details-marker{display:none}
+details.method summary::after{content:"+";color:var(--c-gold);font-size:1.5rem;line-height:1}
+details.method[open] summary::after{content:"−"}
+.method-body{padding:0 20px 20px}
+.method-body p,.method-body li{color:var(--c-text)}
+.method-body ol{padding-left:1.2em}
+.method-body li{margin-bottom:10px}
+.nw{white-space:nowrap}
+.method-body .ref{display:block;margin-top:2px;font-size:.85rem;color:var(--c-text-muted)}
+
+footer{border-top:1px solid var(--c-border);padding:24px 0 40px;font-size:.85rem;color:var(--c-text-muted)}
+.f-row{list-style:none;margin:0 0 8px;padding:0;display:flex;flex-wrap:wrap;gap:4px 20px}
+footer a{color:var(--c-text-muted)}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Голос <span>ученого</span></h1>
+      <p>Оцените свой публичный голос по семи критериям за две минуты и увидите профиль, сильную сторону и следующий шаг</p>
+      <a class="btn btn-primary" href="#tool">Построить профиль</a>
+      <p class="note">Анонимно: ответы остаются на вашем устройстве</p>
+    </div>
+    <svg class="hero-mark" viewBox="0 0 240 240" aria-hidden="true" focusable="false">
+      <g fill="none" stroke="rgba(184,147,58,.35)" stroke-width="1">
+        <polygon points="120,20 198.2,57.7 217.5,142.3 163.4,210.1 76.6,210.1 22.5,142.3 41.8,57.7"/>
+        <polygon points="120,45 178.6,73.2 193.1,136.7 152.5,187.6 87.5,187.6 46.9,136.7 61.4,73.2"/>
+        <polygon points="120,70 159.1,88.8 168.7,131.1 141.7,165 98.3,165 71.3,131.1 80.9,88.8"/>
+        <polygon points="120,95 139.5,104.4 144.4,125.6 130.8,142.5 109.2,142.5 95.6,125.6 100.5,104.4"/>
+      </g>
+      <polygon points="120,45 178.6,73.2 168.7,131.1 141.7,165 76.6,210.1 46.9,136.7 80.9,88.8" fill="rgba(184,147,58,.3)" stroke="#B8933A" stroke-width="2.5" stroke-linejoin="round"/>
+    </svg>
+  </div>
+</header>
+
+<main id="tool">
+  <div class="wrap">
+    <div class="tool">
+      <section class="card chart-card" aria-labelledby="chart-title">
+        <h2 id="chart-title" class="sr-only">Ваш профиль публичного голоса</h2>
+        <div class="chart-head">
+          <div class="seg" role="group" aria-label="Что вы сейчас отмечаете">
+            <button type="button" id="mode-now" aria-pressed="true">Сейчас</button>
+            <button type="button" id="mode-goal" aria-pressed="false">Цель через год</button>
+          </div>
+        </div>
+        <svg class="radar" id="radar" viewBox="-34 14 468 344" role="img" aria-labelledby="radar-desc">
+          <desc id="radar-desc">Лепестковая диаграмма по семи критериям</desc>
+        </svg>
+        <div class="legend" id="legend-goal" hidden>
+          <span><i class="sw" aria-hidden="true"></i>Сейчас</span>
+          <span><i class="sw goal" aria-hidden="true"></i>Цель через год</span>
+        </div>
+        <p class="chart-hint" id="chart-hint" aria-live="polite"></p>
+      </section>
+
+      <section class="card sliders" aria-labelledby="sl-title">
+        <h2 id="sl-title" class="sr-only">Критерии</h2>
+        <div id="sliders"></div>
+      </section>
+    </div>
+
+    <section class="card result" aria-labelledby="res-title">
+      <h2 id="res-title">Ваш результат</h2>
+      <div class="res-grid">
+        <div class="res-item">
+          <h3>Сильная сторона</h3>
+          <p id="res-strong"></p>
+        </div>
+        <div class="res-item">
+          <h3>Следующий шаг</h3>
+          <p id="res-next"></p>
+        </div>
+      </div>
+      <div class="actions">
+        <button type="button" class="btn btn-primary" id="btn-image">Сохранить картинку</button>
+        <button type="button" class="btn" id="btn-link">Скопировать ссылку на профиль</button>
+      </div>
+      <p class="status" id="res-status" role="status"></p>
+    </section>
+
+    <section class="card research" aria-labelledby="rs-title">
+      <h2 id="rs-title">Передать ответы в исследование</h2>
+      <p>Мы изучаем, как исследователи выстраивают публичный образ</p>
+      <p>Скоро здесь можно будет анонимно передать ответы в учебное исследование с вашего согласия</p>
+      <div><button type="button" class="btn" id="btn-research">Передать ответы</button></div>
+      <p class="status" id="rs-status" role="status"></p>
+    </section>
+
+    <details class="card method">
+      <summary>Как это устроено</summary>
+      <div class="method-body">
+        <p>Семь критериев собраны из трех источников</p>
+        <ol>
+          <li><b>Шкала капитала личного бренда</b>: привлекательность, отличимость и узнаваемость<span class="ref">Gorbatov S, Khapova SN, Oostrom JK, Lysova EI (2021) Personal brand equity: Scale development and validation, Personnel Psychology, 74(3), <span class="nw">505–542</span></span></li>
+          <li><b>Индекс Кардашьян</b>: соотношение научного веса и публичной известности<span class="ref">Hall N (2014) The Kardashian index: a measure of discrepant social media profile for scientists, Genome Biology, 15, 424</span></li>
+          <li><b>Кодировочная схема командного проекта</b> «Личный бренд ученого-коммуникатора»: экспертная, личная, ценностная и диалогическая самопрезентация</li>
+        </ol>
+        <p>Каждый уровень описан конкретным поведением: выбирайте формулировку, которая про вас сейчас</p>
+        <p>Результат показывает профиль по семи критериям: где вы сильны и куда расти дальше</p>
+        <p>Это учебный инструмент самооценки для вашей собственной рефлексии</p>
+        <p>Ответы хранятся в вашем браузере и в адресе страницы и попадают в исследование только по вашему решению</p>
+      </div>
+    </details>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <ul class="f-row">
+      <li>Проект курса «Исследования в научной коммуникации»</li>
+      <li>Канал о доказательном подходе <a href="https://t.me/bezshuma_channel" target="_blank" rel="noopener">«Без шума»</a></li>
+    </ul>
+    <ul class="f-row">
+      <li>© 2026 Елена Безгласная</li>
+      <li>ИП Безгласная Елена Алексеевна, ИНН 631503578469</li>
+      <li><a href="https://tracker63.tilda.ws/privacy" target="_blank" rel="noopener">Политика данных</a></li>
+      <li><a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener license">CC BY-NC-ND 4.0</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script>
+"use strict";
+(function () {
+  /* ===== Настройки ===== */
+  var SITE_URL = "https://helenforcevoice-ai.github.io/golos-uchenogo/";
+  /* Сбор данных. Пока url пустой, кнопка показывает «в разработке».
+     Когда появится Google Форма: url — ссылка вида https://docs.google.com/forms/d/e/<ID>/viewform,
+     now/goal — номера полей entry.XXXX в порядке критериев (7 штук каждый). */
+  var RESEARCH_FORM = { url: "", now: [], goal: [] };
+  var STORAGE_KEY = "golos-uchenogo:v1";
+
+  /* ===== Содержание ===== */
+  var AXES = [
+    { id: "op", name: "Экспертная опора",
+      levels: ["Своей темы пока нет", "Учусь, пересказываю чужое", "Есть своя тема (курсовая, ВКР, проект), пишу из нее", "Есть свои публикации, доклады или проекты", "Коллеги ссылаются на меня и зовут как эксперта"],
+      tips: ["Выберите одну область и читайте по ней одну статью в неделю", "Сформулируйте свою тему одной фразой и пишите из нее", "Выступите с докладом или опубликуйте тезисы по своей теме", "Предлагайте себя экспертом: комментарии для СМИ, рецензии, круглые столы"] },
+    { id: "rg", name: "Регулярность",
+      levels: ["Канала нет", "Канал есть, пишу реже раза в месяц", "1–3 поста в месяц", "Раз в неделю", "Несколько раз в неделю дольше полугода"],
+      tips: ["Заведите канал и опубликуйте первый пост о том, чем занимаетесь", "Поставьте в календарь фиксированный день для поста раз в две недели", "Заведите рубрику с постоянным форматом: так проще писать каждую неделю", "Держите запас из 3–4 готовых постов на загруженные недели"] },
+    { id: "oh", name: "Охват",
+      levels: ["Аудитории нет", "До 100 человек, в основном знакомые", "100–1 000 человек", "1 000–10 000 человек", "Больше 10 000 человек"],
+      tips: ["Расскажите о канале коллегам и одногруппникам", "Договоритесь о взаимных упоминаниях с 2–3 каналами близкой темы", "Выходите на чужие площадки: гостевые посты, подкасты, выступления", "Сделайте формат, которым хочется делиться: разборы, карточки, серии"] },
+    { id: "ek", name: "Экспертный контент",
+      levels: ["О науке не пишу", "Изредка пересказываю новости", "Регулярно объясняю чужие исследования", "Объясняю свою область и свое исследование", "Мои посты цитируют как источник"],
+      tips: ["Раз в неделю делитесь одной научной новостью со своим комментарием", "Разберите одно исследование: вопрос, метод, вывод, ограничения", "Расскажите, над чем работаете сами и почему это важно", "Ссылайтесь на первоисточники и данные: так вас начнут цитировать"] },
+    { id: "lg", name: "Личный голос",
+      levels: ["О себе не пишу", "Изредка что-то личное", "Рассказываю о своем пути в науке", "Есть узнаваемый тон и стиль", "Меня узнают по тексту без подписи"],
+      tips: ["Напишите пост о том, почему выбрали свою тему", "Покажите закулисье: неудачные эксперименты, сомнения, решения", "Перечитайте 10 своих постов и выпишите, что повторяется: это основа стиля", "Закрепите стиль: постоянные обороты, рубрики, визуальный язык"] },
+    { id: "ot", name: "Отличимость",
+      levels: ["Не могу сказать, чем отличаюсь", "Могу назвать свою тему", "Тема и свой ракурс", "Позиционирование в одну фразу, его повторяют другие", "Меня приводят как пример в нише"],
+      tips: ["Назовите тему, о которой можете говорить дольше всех знакомых", "Добавьте к теме ракурс: для кого или с какой стороны вы о ней говорите", "Сформулируйте позиционирование одной фразой и проверьте на трех людях", "Закрепите нишу публично: серия, спецпроект или коллаборация"] },
+    { id: "dg", name: "Диалог",
+      levels: ["Обратной связи нет", "Редкие реакции", "Отвечаю на комментарии", "Спрашиваю аудиторию, ответы меняют мои темы", "Аудитория обсуждает между собой и приходит с вопросами"],
+      tips: ["Откройте комментарии и задавайте в конце поста один вопрос", "Отвечайте на каждый комментарий в первые сутки", "Раз в месяц спрашивайте, о чем написать, и пишите по ответам", "Дайте аудитории место для разговора: чат, эфир, разбор вопросов"] }
+  ];
+  var N = AXES.length, MAX = 4;
+
+  /* ===== Состояние ===== */
+  var state = { now: zeros(), goal: null, mode: "now" };
+  function zeros() { var a = []; for (var i = 0; i < N; i++) a.push(0); return a; }
+  function valid(arr) { return Array.isArray(arr) && arr.length === N && arr.every(function (v) { return v >= 0 && v <= MAX && v === Math.floor(v); }); }
+  function decode(s) { if (!/^[0-4]{7}$/.test(s || "")) return null; return s.split("").map(Number); }
+  function encode(a) { return a.join(""); }
+
+  function loadState() {
+    var h = new URLSearchParams(location.hash.slice(1));
+    var n = decode(h.get("n"));
+    if (n) { state.now = n; state.goal = decode(h.get("g")); return; }
+    try {
+      var saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+      if (saved && valid(saved.now)) { state.now = saved.now; state.goal = valid(saved.goal) ? saved.goal : null; }
+    } catch (e) { /* хранилище недоступно — работаем без него */ }
+  }
+  var saveTimer = null;
+  function saveState() {
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(function () {
+      var hash = "n=" + encode(state.now) + (state.goal ? "&g=" + encode(state.goal) : "");
+      try { history.replaceState(null, "", "#" + hash); } catch (e) {}
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ now: state.now, goal: state.goal })); } catch (e) {}
+    }, 150);
+  }
+  function shareUrl() {
+    return SITE_URL + "#n=" + encode(state.now) + (state.goal ? "&g=" + encode(state.goal) : "");
+  }
+
+  /* ===== Диаграмма ===== */
+  var SVGNS = "http://www.w3.org/2000/svg";
+  var CX = 200, CY = 188, R = 118;
+  function angle(i) { return -Math.PI / 2 + i * 2 * Math.PI / N; }
+  function pt(i, v, r) { var a = angle(i), rr = (r == null ? R : r) * v / MAX; return [CX + rr * Math.cos(a), CY + rr * Math.sin(a)]; }
+  function pts(vals) { return vals.map(function (v, i) { var p = pt(i, v); return p[0].toFixed(1) + "," + p[1].toFixed(1); }).join(" "); }
+  function el(name, attrs, parent) { var e = document.createElementNS(SVGNS, name); for (var k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
+
+  var svg = document.getElementById("radar");
+  var shapeGoal, shapeNow, dots = [], labels = [];
+  function buildRadar() {
+    var g = el("g", {}, svg);
+    for (var lv = 1; lv <= MAX; lv++) {
+      var ring = [];
+      for (var i = 0; i < N; i++) ring.push(MAX);
+      el("polygon", { points: ring.map(function (v, j) { var p = pt(j, lv); return p.join(","); }).join(" "), "class": "ring" + (lv === MAX ? " ring-outer" : "") }, g);
+    }
+    for (var j = 0; j < N; j++) {
+      var p = pt(j, MAX);
+      el("line", { x1: CX, y1: CY, x2: p[0], y2: p[1], "class": "spoke" }, g);
+    }
+    shapeGoal = el("polygon", { "class": "goal", points: pts(zeros()) }, svg);
+    shapeNow = el("polygon", { "class": "now", points: pts(zeros()) }, svg);
+    for (var k = 0; k < N; k++) {
+      dots.push(el("circle", { r: 4, "class": "dot", cx: CX, cy: CY }, svg));
+      var lp = pt(k, MAX, R + 18), a = angle(k), sn = Math.sin(a);
+      var anchor = Math.abs(Math.cos(a)) < 0.2 ? "middle" : (Math.cos(a) > 0 ? "start" : "end");
+      var words = AXES[k].name.split(" "), LH = 17;
+      var y0 = lp[1] + 5 + (sn < -0.6 ? -(words.length - 1) * LH : (sn > 0.6 ? 8 : -(words.length - 1) * LH / 2));
+      var t = el("text", { "text-anchor": anchor, "class": "lbl" }, svg);
+      words.forEach(function (w, wi) { var ts = el("tspan", { x: lp[0].toFixed(1), y: (y0 + wi * LH).toFixed(1) }, t); ts.textContent = w; });
+      (function (idx) { t.addEventListener("click", function () { focusSlider(idx); }); })(k);
+      labels.push(t);
+    }
+  }
+
+  var shown = { now: zeros(), goal: zeros() }, anim = null;
+  var reduceMotion = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function drawShapes(cur, gl) {
+    shapeNow.setAttribute("points", pts(cur));
+    shapeGoal.setAttribute("points", pts(gl));
+    for (var i = 0; i < N; i++) { var p = pt(i, cur[i]); dots[i].setAttribute("cx", p[0].toFixed(1)); dots[i].setAttribute("cy", p[1].toFixed(1)); }
+  }
+  function animateTo() {
+    var targetNow = state.now.slice(), targetGoal = state.goal ? state.goal.slice() : state.now.slice();
+    shapeGoal.style.display = state.goal ? "" : "none";
+    if (reduceMotion) { shown.now = targetNow; shown.goal = targetGoal; drawShapes(shown.now, shown.goal); return; }
+    var fromNow = shown.now.slice(), fromGoal = shown.goal.slice(), t0 = null, D = 260;
+    if (anim) cancelAnimationFrame(anim);
+    function step(ts) {
+      if (t0 === null) t0 = ts;
+      var k = Math.min(1, (ts - t0) / D), e = 1 - Math.pow(1 - k, 3);
+      shown.now = fromNow.map(function (v, i) { return v + (targetNow[i] - v) * e; });
+      shown.goal = fromGoal.map(function (v, i) { return v + (targetGoal[i] - v) * e; });
+      drawShapes(shown.now, shown.goal);
+      anim = k < 1 ? requestAnimationFrame(step) : null;
+    }
+    anim = requestAnimationFrame(step);
+  }
+
+  /* ===== Ползунки ===== */
+  var host = document.getElementById("sliders"), rows = [];
+  function buildSliders() {
+    AXES.forEach(function (ax, i) {
+      var row = document.createElement("div"); row.className = "sl";
+      var top = document.createElement("div"); top.className = "sl-top";
+      var lab = document.createElement("label"); lab.className = "sl-name"; lab.htmlFor = "r-" + ax.id; lab.textContent = ax.name;
+      var val = document.createElement("span"); val.className = "sl-val"; val.setAttribute("aria-hidden", "true");
+      top.appendChild(lab); top.appendChild(val);
+      var desc = document.createElement("p"); desc.className = "sl-desc"; desc.id = "d-" + ax.id;
+      var goal = document.createElement("p"); goal.className = "sl-goal";
+      var input = document.createElement("input");
+      input.type = "range"; input.min = "0"; input.max = String(MAX); input.step = "1"; input.id = "r-" + ax.id;
+      input.setAttribute("aria-describedby", desc.id);
+      input.addEventListener("input", function () { setValue(i, Number(input.value)); });
+      input.addEventListener("focus", function () { highlight(i); });
+      input.addEventListener("blur", function () { highlight(-1); });
+      row.appendChild(top); row.appendChild(input); row.appendChild(desc); row.appendChild(goal);
+      host.appendChild(row);
+      rows.push({ input: input, val: val, desc: desc, goal: goal });
+    });
+  }
+  function current() { return state.mode === "goal" ? state.goal : state.now; }
+  function setValue(i, v) {
+    current()[i] = v;
+    renderRow(i); renderResult(); animateTo(); saveState();
+  }
+  function renderRow(i) {
+    var r = rows[i], v = current()[i], ax = AXES[i];
+    r.input.value = String(v);
+    r.input.style.setProperty("--fill", (v / MAX * 100) + "%");
+    r.input.setAttribute("aria-valuetext", v + " из 4: " + ax.levels[v]);
+    r.val.textContent = v + " из 4";
+    r.desc.textContent = tp(ax.levels[v]);
+    if (state.mode === "goal" && state.goal[i] !== state.now[i]) { r.goal.textContent = tp("Сейчас: " + lcFirst(ax.levels[state.now[i]])); r.goal.hidden = false; }
+    else if (state.goal && state.goal[i] !== state.now[i]) { r.goal.textContent = tp("Цель через год: " + lcFirst(ax.levels[state.goal[i]])); r.goal.hidden = false; }
+    else { r.goal.textContent = ""; r.goal.hidden = true; }
+  }
+  function tp(t) { var re = /(^|[\s(«])([А-Яа-яЁё]{1,2}) /g, prev; do { prev = t; t = t.replace(re, "$1$2\u00A0"); } while (t !== prev); return t; }
+  function lcFirst(t) { return /^[А-ЯЁA-Z][а-яёa-z]/.test(t) ? t.charAt(0).toLowerCase() + t.slice(1) : t; }
+  function renderAll() { for (var i = 0; i < N; i++) renderRow(i); renderResult(); animateTo(); renderMode(); }
+  function highlight(i) { labels.forEach(function (l, k) { l.classList.toggle("active", k === i); }); }
+  function focusSlider(i) { rows[i].input.focus({ preventScroll: true }); rows[i].input.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" }); }
+
+  /* ===== Режим «Сейчас / Цель» ===== */
+  var bNow = document.getElementById("mode-now"), bGoal = document.getElementById("mode-goal");
+  function setMode(m) {
+    if (m === "goal" && !state.goal) state.goal = state.now.slice();
+    state.mode = m; renderAll(); saveState();
+  }
+  function renderMode() {
+    bNow.setAttribute("aria-pressed", String(state.mode === "now"));
+    bGoal.setAttribute("aria-pressed", String(state.mode === "goal"));
+    document.body.classList.toggle("mode-goal", state.mode === "goal");
+    document.getElementById("legend-goal").hidden = !state.goal || state.mode === "goal";
+    document.getElementById("chart-hint").textContent = tp(state.mode === "goal"
+      ? "Отметьте, где хотите быть через год: пунктир показывает цель"
+      : (state.now.every(function (v) { return v === 0; }) ? "Двигайте ползунки — профиль соберется здесь" : ""));
+  }
+  bNow.addEventListener("click", function () { setMode("now"); });
+  bGoal.addEventListener("click", function () { setMode("goal"); });
+
+  /* ===== Результат ===== */
+  function listNames(idx) {
+    var names = idx.map(function (i) { return AXES[i].name; });
+    if (names.length === 1) return names[0];
+    return names.slice(0, -1).join(", ") + " и " + names[names.length - 1];
+  }
+  function computeResult() {
+    var now = state.now, max = Math.max.apply(null, now);
+    if (max === 0) return { strong: null, next: { axis: 1, tip: AXES[1].tips[0], lead: "Начните с регулярности" } };
+    var strongIdx = []; now.forEach(function (v, i) { if (v === max) strongIdx.push(i); });
+    var nextAxis = -1;
+    if (state.goal) {
+      var best = 0; state.goal.forEach(function (g, i) { var gap = g - now[i]; if (gap > best) { best = gap; nextAxis = i; } });
+    }
+    if (nextAxis < 0) {
+      var min = Math.min.apply(null, now);
+      if (min === MAX) return { strong: strongIdx, next: null };
+      nextAxis = now.indexOf(min);
+    }
+    return { strong: strongIdx, next: { axis: nextAxis, tip: AXES[nextAxis].tips[now[nextAxis]] } };
+  }
+  var MAX_TEXT = "Максимум по всем критериям: поддерживайте уровень и делитесь опытом", EMPTY_STRONG = "Появится, когда отметите хотя бы один критерий";
+  var resStrong = document.getElementById("res-strong"), resNext = document.getElementById("res-next");
+  function renderResult() {
+    var r = computeResult();
+    resStrong.textContent = "";
+    if (!r.strong) { resStrong.textContent = tp(EMPTY_STRONG); }
+    else { var b = document.createElement("span"); b.className = "axis"; b.textContent = listNames(r.strong); resStrong.appendChild(b); }
+    resNext.textContent = "";
+    if (!r.next) { resNext.textContent = tp(MAX_TEXT); return; }
+    var a = document.createElement("span"); a.className = "axis";
+    a.textContent = r.next.lead || AXES[r.next.axis].name;
+    resNext.appendChild(a); resNext.appendChild(document.createTextNode(tp(r.next.tip)));
+  }
+
+  /* ===== Ссылка ===== */
+  var resStatus = document.getElementById("res-status");
+  function flash(node, text) { node.textContent = tp(text); clearTimeout(node._t); node._t = setTimeout(function () { node.textContent = ""; }, 4000); }
+  document.getElementById("btn-link").addEventListener("click", function () {
+    var url = shareUrl();
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(function () { flash(resStatus, "Ссылка скопирована: по ней откроется ваш профиль"); },
+        function () { fallbackCopy(url); });
+    } else fallbackCopy(url);
+  });
+  function fallbackCopy(url) {
+    var ta = document.createElement("textarea"); ta.value = url; ta.setAttribute("readonly", ""); ta.style.position = "absolute"; ta.style.left = "-9999px";
+    document.body.appendChild(ta); ta.select();
+    var ok = false; try { ok = document.execCommand("copy"); } catch (e) {}
+    document.body.removeChild(ta);
+    flash(resStatus, ok ? "Ссылка скопирована: по ней откроется ваш профиль" : "Скопируйте адрес страницы из строки браузера");
+  }
+
+  /* ===== Картинка 1080×1350 ===== */
+  var C = { bg: "#F0EAD8", card: "#F7F2E6", dark: "#2C1A0E", gold: "#B8933A", goldLight: "#DDD0B0", brown: "#6B4C2A", text: "#3D2810", muted: "rgba(61,40,16,.65)", onDark: "rgba(240,234,216,.95)", onDarkMid: "rgba(240,234,216,.65)" };
+  function wrapText(ctx, text, x, y, maxW, lh, maxLines) {
+    var words = text.split(" "), line = "", lines = [];
+    for (var i = 0; i < words.length; i++) {
+      var test = line ? line + " " + words[i] : words[i];
+      if (ctx.measureText(test).width > maxW && line) { lines.push(line); line = words[i]; } else line = test;
+    }
+    if (line) lines.push(line);
+    if (maxLines && lines.length > maxLines) { lines = lines.slice(0, maxLines); lines[maxLines - 1] = lines[maxLines - 1].replace(/\s*\S*$/, "") + "…"; }
+    lines.forEach(function (l, k) { ctx.fillText(l, x, y + k * lh); });
+    return y + lines.length * lh;
+  }
+  function drawRadar(ctx, cx, cy, r) {
+    function p(i, v, rr) { var a = angle(i), q = (rr || r) * v / MAX; return [cx + q * Math.cos(a), cy + q * Math.sin(a)]; }
+    ctx.lineWidth = 2; ctx.strokeStyle = C.goldLight;
+    for (var lv = 1; lv <= MAX; lv++) { ctx.beginPath(); for (var i = 0; i < N; i++) { var q = p(i, lv); i ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1]); } ctx.closePath(); ctx.stroke(); }
+    for (var j = 0; j < N; j++) { var e = p(j, MAX); ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(e[0], e[1]); ctx.stroke(); }
+    if (state.goal) {
+      ctx.beginPath(); state.goal.forEach(function (v, i) { var q = p(i, v); i ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1]); }); ctx.closePath();
+      ctx.setLineDash([14, 10]); ctx.lineWidth = 4; ctx.strokeStyle = C.brown; ctx.stroke(); ctx.setLineDash([]);
+    }
+    ctx.beginPath(); state.now.forEach(function (v, i) { var q = p(i, v); i ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1]); }); ctx.closePath();
+    ctx.fillStyle = "rgba(184,147,58,.3)"; ctx.fill(); ctx.lineWidth = 5; ctx.lineJoin = "round"; ctx.strokeStyle = C.gold; ctx.stroke();
+    state.now.forEach(function (v, i) { var q = p(i, v); ctx.beginPath(); ctx.arc(q[0], q[1], 8, 0, 2 * Math.PI); ctx.fillStyle = C.gold; ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = C.card; ctx.stroke(); });
+    ctx.textBaseline = "middle";
+    for (var k = 0; k < N; k++) {
+      var a = angle(k), sn = Math.sin(a), lp = p(k, MAX, r + 36), LH = 32;
+      var lines = AXES[k].name.split(" "), total = lines.length + 1;
+      var y0 = lp[1] + (sn < -0.6 ? -(total - 1) * LH : (sn > 0.6 ? 16 : -(total - 1) * LH / 2));
+      ctx.textAlign = Math.abs(Math.cos(a)) < 0.2 ? "center" : (Math.cos(a) > 0 ? "left" : "right");
+      ctx.font = "700 28px 'PT Sans'"; ctx.fillStyle = C.text;
+      lines.forEach(function (ln, li) { ctx.fillText(ln, lp[0], y0 + li * LH); });
+      ctx.font = "700 26px 'PT Sans'"; ctx.fillStyle = C.gold;
+      ctx.fillText(state.now[k] + " из 4", lp[0], y0 + lines.length * LH);
+    }
+    ctx.textBaseline = "alphabetic"; ctx.textAlign = "left";
+  }
+  function renderCard() {
+    var W = 1080, H = 1350, cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+    var ctx = cv.getContext("2d");
+    ctx.fillStyle = C.bg; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = C.dark; ctx.fillRect(0, 0, W, 210);
+    ctx.fillStyle = C.onDark; ctx.font = "700 72px 'PT Sans'"; ctx.fillText("Голос ", 72, 120);
+    var w = ctx.measureText("Голос ").width; ctx.fillStyle = C.gold; ctx.fillText("ученого", 72 + w, 120);
+    ctx.fillStyle = C.onDarkMid; ctx.font = "400 30px 'PT Sans'"; ctx.fillText("Мой профиль публичного голоса", 72, 170);
+    ctx.fillStyle = C.card; roundRect(ctx, 48, 240, W - 96, 690, 24); ctx.fill();
+    drawRadar(ctx, W / 2, 580, 190);
+    if (state.goal) {
+      ctx.font = "400 26px 'PT Sans'"; ctx.fillStyle = C.muted;
+      ctx.fillStyle = C.gold; ctx.fillRect(96, 894, 40, 6); ctx.fillStyle = C.muted; ctx.fillText("Сейчас", 148, 905);
+      ctx.strokeStyle = C.brown; ctx.lineWidth = 4; ctx.setLineDash([12, 8]); ctx.beginPath(); ctx.moveTo(280, 897); ctx.lineTo(330, 897); ctx.stroke(); ctx.setLineDash([]);
+      ctx.fillText("Цель через год", 342, 905);
+    }
+    var r = computeResult(), y = 990;
+    ctx.font = "700 24px 'PT Sans'"; ctx.fillStyle = C.muted; ctx.fillText("СИЛЬНАЯ СТОРОНА", 72, y);
+    ctx.font = "700 36px 'PT Sans'"; ctx.fillStyle = C.text;
+    y = wrapText(ctx, r.strong ? listNames(r.strong) : EMPTY_STRONG, 72, y + 44, W - 144, 42, 2);
+    ctx.font = "700 24px 'PT Sans'"; ctx.fillStyle = C.muted; ctx.fillText("СЛЕДУЮЩИЙ ШАГ", 72, y + 28);
+    ctx.fillStyle = C.text;
+    if (r.next) {
+      ctx.font = "700 30px 'PT Sans'"; ctx.fillText(r.next.lead || AXES[r.next.axis].name, 72, y + 68);
+      ctx.font = "400 30px 'PT Sans'"; wrapText(ctx, tp(r.next.tip), 72, y + 108, W - 144, 40, 2);
+    } else { ctx.font = "400 30px 'PT Sans'"; wrapText(ctx, MAX_TEXT, 72, y + 68, W - 144, 40, 3); }
+    ctx.fillStyle = C.dark; ctx.fillRect(0, H - 70, W, 70);
+    ctx.font = "400 26px 'PT Sans'"; ctx.fillStyle = C.onDarkMid; ctx.fillText("helenforcevoice-ai.github.io/golos-uchenogo", 72, H - 26);
+    return cv;
+  }
+  function roundRect(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
+  function fontsReady() {
+    if (!document.fonts || !document.fonts.load) return Promise.resolve();
+    return Promise.all([document.fonts.load("400 32px 'PT Sans'", "Голос"), document.fonts.load("700 32px 'PT Sans'", "Голос")]).catch(function () {});
+  }
+  var btnImage = document.getElementById("btn-image");
+  btnImage.addEventListener("click", function () {
+    btnImage.disabled = true;
+    fontsReady().then(function () {
+      var cv = renderCard();
+      cv.toBlob(function (blob) {
+        btnImage.disabled = false;
+        if (!blob) { flash(resStatus, "Картинка не создалась, попробуйте еще раз"); return; }
+        var file = null;
+        try { file = new File([blob], "golos-uchenogo.png", { type: "image/png" }); } catch (e) {}
+        if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
+          navigator.share({ files: [file], title: "Голос ученого" }).catch(function (err) { if (err && err.name !== "AbortError") download(blob); });
+        } else download(blob);
+      }, "image/png");
+    });
+  });
+  function download(blob) {
+    var url = URL.createObjectURL(blob), a = document.createElement("a");
+    a.href = url; a.download = "golos-uchenogo.png"; document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+    flash(resStatus, "Картинка сохранена");
+  }
+
+  /* ===== Исследование ===== */
+  var rsStatus = document.getElementById("rs-status");
+  document.getElementById("btn-research").addEventListener("click", function () {
+    if (!RESEARCH_FORM.url || RESEARCH_FORM.now.length !== N) { flash(rsStatus, "Сбор данных в разработке"); return; }
+    var params = new URLSearchParams({ usp: "pp_url" });
+    state.now.forEach(function (v, i) { params.append("entry." + RESEARCH_FORM.now[i], String(v)); });
+    if (state.goal && RESEARCH_FORM.goal.length === N) state.goal.forEach(function (v, i) { params.append("entry." + RESEARCH_FORM.goal[i], String(v)); });
+    window.open(RESEARCH_FORM.url + "?" + params.toString(), "_blank", "noopener");
+  });
+
+  /* ===== Запуск ===== */
+  (function typoStatic() {
+    var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, { acceptNode: function (n) { return n.parentNode.nodeName === "SCRIPT" ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT; } });
+    for (var n = w.nextNode(); n; n = w.nextNode()) n.nodeValue = tp(n.nodeValue);
+  })();
+  loadState();
+  buildRadar();
+  buildSliders();
+  renderAll();
+  window.addEventListener("hashchange", function () { loadState(); state.mode = "now"; renderAll(); });
+})();
+</script>
+</body>
+</html>
