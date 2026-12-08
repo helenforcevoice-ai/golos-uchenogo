@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Голос ученого — профиль публичного голоса за две минуты</title>
-<meta name="description" content="Оцените свой публичный голос по семи критериям за две минуты и увидите профиль, сильную сторону и следующий шаг">
+<meta name="description" content="Семь критериев, две минуты: профиль публичного голоса, сильная сторона и следующий шаг">
 <meta name="author" content="Безгласная Елена Алексеевна">
 <meta name="theme-color" content="#2C1A0E">
 <link rel="canonical" href="https://helenforcevoice-ai.github.io/golos-uchenogo/">
@@ -98,6 +98,8 @@ main{padding:32px 0 48px}
 .sl:first-child{border-top:0}
 .sl-top{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
 .sl-name{font-weight:700;font-size:1.05rem;margin:0}
+.sl-hint{display:block;font-weight:400;font-size:.85rem;color:var(--c-text-muted)}
+.sl-intro{margin:0 0 12px;font-size:.9rem;color:var(--c-text-muted)}
 .sl-val{font-weight:700;color:var(--c-gold);font-variant-numeric:tabular-nums;white-space:nowrap}
 .sl-desc{margin:0;color:var(--c-text)}
 .sl-goal{margin:4px 0 0;font-size:.875rem;color:var(--c-text-muted)}
@@ -155,9 +157,9 @@ footer a{color:var(--c-text-muted)}
   <div class="wrap">
     <div>
       <h1>Голос <span>ученого</span></h1>
-      <p>Оцените свой публичный голос по семи критериям за две минуты и увидите профиль, сильную сторону и следующий шаг</p>
+      <p>Семь критериев, две минуты: профиль публичного голоса, сильная сторона и следующий шаг</p>
       <a class="btn btn-primary" href="#tool">Построить профиль</a>
-      <p class="note">Анонимно: ответы остаются на вашем устройстве</p>
+      <p class="note">Ответы хранятся только на вашем устройстве</p>
     </div>
     <svg class="hero-mark" viewBox="0 0 240 240" aria-hidden="true" focusable="false">
       <g fill="none" stroke="rgba(184,147,58,.35)" stroke-width="1">
@@ -194,6 +196,7 @@ footer a{color:var(--c-text-muted)}
 
       <section class="card sliders" aria-labelledby="sl-title">
         <h2 id="sl-title" class="sr-only">Критерии</h2>
+        <p class="sl-intro">Оценивайте последние три месяца и выбирайте уровень, который уже выполняется</p>
         <div id="sliders"></div>
       </section>
     </div>
@@ -202,7 +205,7 @@ footer a{color:var(--c-text-muted)}
       <h2 id="res-title">Ваш результат</h2>
       <div class="res-grid">
         <div class="res-item">
-          <h3>Сильная сторона</h3>
+          <h3 id="res-strong-title">Сильная сторона</h3>
           <p id="res-strong"></p>
         </div>
         <div class="res-item">
@@ -218,26 +221,19 @@ footer a{color:var(--c-text-muted)}
     </section>
 
     <section class="card research" aria-labelledby="rs-title">
-      <h2 id="rs-title">Передать ответы в исследование</h2>
-      <p>Мы изучаем, как исследователи выстраивают публичный образ</p>
-      <p>Скоро здесь можно будет анонимно передать ответы в учебное исследование с вашего согласия</p>
-      <div><button type="button" class="btn" id="btn-research">Передать ответы</button></div>
-      <p class="status" id="rs-status" role="status"></p>
+      <h2 id="rs-title">Исследование</h2>
+      <p id="rs-soon">Раздел в разработке: здесь появится анкета</p>
+      <div id="rs-action" hidden><button type="button" class="btn" id="btn-research">Передать ответы в исследование</button></div>
     </section>
 
     <details class="card method">
-      <summary>Как это устроено</summary>
+      <summary>Источники критериев</summary>
       <div class="method-body">
-        <p>Семь критериев собраны из трех источников</p>
         <ol>
           <li><b>Шкала капитала личного бренда</b>: привлекательность, отличимость и узнаваемость<span class="ref">Gorbatov S, Khapova SN, Oostrom JK, Lysova EI (2021) Personal brand equity: Scale development and validation, Personnel Psychology, 74(3), <span class="nw">505–542</span></span></li>
           <li><b>Индекс Кардашьян</b>: соотношение научного веса и публичной известности<span class="ref">Hall N (2014) The Kardashian index: a measure of discrepant social media profile for scientists, Genome Biology, 15, 424</span></li>
           <li><b>Кодировочная схема командного проекта</b>: экспертная, личная, ценностная и диалогическая самопрезентация<span class="ref">Основа критериев «Экспертный контент», «Личный голос» и «Диалог»</span></li>
         </ol>
-        <p>Каждый уровень описан конкретным поведением: выбирайте формулировку, которая про вас сейчас</p>
-        <p>Результат показывает профиль по семи критериям: где вы сильны и куда расти дальше</p>
-        <p>Это учебный инструмент самооценки для вашей собственной рефлексии</p>
-        <p>Ответы хранятся в вашем браузере и в адресе страницы и попадают в исследование только по вашему решению</p>
       </div>
     </details>
   </div>
@@ -275,26 +271,26 @@ footer a{color:var(--c-text-muted)}
   /* ===== Содержание ===== */
   var AXES = [
     { id: "op", name: "Экспертная опора",
-      levels: ["Своей темы пока нет", "Учусь, пересказываю чужое", "Есть своя тема (курсовая, ВКР, проект), пишу из нее", "Есть свои публикации, доклады или проекты", "Коллеги ссылаются на меня и зовут как эксперта"],
-      tips: ["Выберите одну область и читайте по ней одну статью в неделю", "Сформулируйте свою тему одной фразой и пишите из нее", "Выступите с докладом или опубликуйте тезисы по своей теме", "Предлагайте себя экспертом: комментарии для СМИ, рецензии, круглые столы"] },
+      levels: ["Ищу свою тему", "Изучаю область по чужим работам", "Веду свою тему: курсовая, ВКР или проект", "Есть результаты по теме: публикация или доклад", "Коллеги приглашают меня как эксперта"],
+      tips: ["Выберите одну область и читайте по ней одну статью в неделю", "Сформулируйте свою исследовательскую тему одной фразой", "Выступите с докладом или опубликуйте тезисы по своей теме", "Предлагайте себя экспертом: комментарии для СМИ, рецензии, круглые столы"] },
     { id: "rg", name: "Регулярность",
-      levels: ["Канала нет", "Канал есть, пишу реже раза в месяц", "1–3 поста в месяц", "Раз в неделю", "Несколько раз в неделю дольше полугода"],
-      tips: ["Заведите канал и опубликуйте первый пост о том, чем занимаетесь", "Поставьте в календарь фиксированный день для поста раз в две недели", "Заведите рубрику с постоянным форматом: так проще писать каждую неделю", "Держите запас из 3–4 готовых постов на загруженные недели"] },
-    { id: "oh", name: "Охват",
-      levels: ["Аудитории нет", "До 100 человек, в основном знакомые", "100–1 000 человек", "1 000–10 000 человек", "Больше 10 000 человек"],
+      levels: ["0 постов в месяц", "Меньше 1 поста в месяц", "1–3 поста в месяц", "1–2 поста в неделю", "3 и больше постов в неделю"],
+      tips: ["Опубликуйте первый пост о том, чем занимаетесь", "Выберите фиксированный день для поста раз в две недели", "Заведите еженедельную рубрику с постоянным форматом", "Держите запас из 3–4 готовых постов на загруженные недели"] },
+    { id: "oh", name: "Охват", hint: "во всех каналах вместе",
+      levels: ["0 подписчиков", "1–99 подписчиков", "100–999 подписчиков", "1 000–9 999 подписчиков", "10 000 подписчиков и больше"],
       tips: ["Расскажите о канале коллегам и одногруппникам", "Договоритесь о взаимных упоминаниях с 2–3 каналами близкой темы", "Выходите на чужие площадки: гостевые посты, подкасты, выступления", "Сделайте формат, которым хочется делиться: разборы, карточки, серии"] },
     { id: "ek", name: "Экспертный контент",
-      levels: ["О науке не пишу", "Изредка пересказываю новости", "Регулярно объясняю чужие исследования", "Объясняю свою область и свое исследование", "Мои посты цитируют как источник"],
-      tips: ["Раз в неделю делитесь одной научной новостью со своим комментарием", "Разберите одно исследование: вопрос, метод, вывод, ограничения", "Расскажите, над чем работаете сами и почему это важно", "Ссылайтесь на первоисточники и данные: так вас начнут цитировать"] },
+      levels: ["Пишу на другие темы", "Делюсь научными новостями", "Объясняю исследования: вопрос, метод, вывод", "Объясняю исследования, включая свое", "Мои посты цитируют как источник"],
+      tips: ["Раз в неделю делитесь одной научной новостью со своим комментарием", "Разберите одно исследование: вопрос, метод, вывод, ограничения", "Расскажите, над чем работаете сами и почему это важно", "Ссылайтесь на первоисточники и данные в каждом разборе"] },
     { id: "lg", name: "Личный голос",
-      levels: ["О себе не пишу", "Изредка что-то личное", "Рассказываю о своем пути в науке", "Есть узнаваемый тон и стиль", "Меня узнают по тексту без подписи"],
-      tips: ["Напишите пост о том, почему выбрали свою тему", "Покажите закулисье: неудачные эксперименты, сомнения, решения", "Перечитайте 10 своих постов и выпишите, что повторяется: это основа стиля", "Закрепите стиль: постоянные обороты, рубрики, визуальный язык"] },
+      levels: ["Пишу только о работе", "Иногда делюсь личным", "Рассказываю о своем пути в науке", "Показываю закулисье: сомнения, неудачи, решения", "Личные истории — постоянная часть канала"],
+      tips: ["Напишите пост о том, почему выбрали свою тему", "Расскажите историю одного поворота в своем пути", "Покажите закулисье: один неудачный эксперимент или сомнение", "Заведите личную рубрику, например «неделя в лаборатории»"] },
     { id: "ot", name: "Отличимость",
-      levels: ["Не могу сказать, чем отличаюсь", "Могу назвать свою тему", "Тема и свой ракурс", "Позиционирование в одну фразу, его повторяют другие", "Меня приводят как пример в нише"],
+      levels: ["Ищу, чем выделиться", "Могу назвать свою тему", "Могу назвать тему и свой ракурс", "Формулирую позиционирование одной фразой", "Меня приводят как пример в нише"],
       tips: ["Назовите тему, о которой можете говорить дольше всех знакомых", "Добавьте к теме ракурс: для кого или с какой стороны вы о ней говорите", "Сформулируйте позиционирование одной фразой и проверьте на трех людях", "Закрепите нишу публично: серия, спецпроект или коллаборация"] },
     { id: "dg", name: "Диалог",
-      levels: ["Обратной связи нет", "Редкие реакции", "Отвечаю на комментарии", "Спрашиваю аудиторию, ответы меняют мои темы", "Аудитория обсуждает между собой и приходит с вопросами"],
-      tips: ["Откройте комментарии и задавайте в конце поста один вопрос", "Отвечайте на каждый комментарий в первые сутки", "Раз в месяц спрашивайте, о чем написать, и пишите по ответам", "Дайте аудитории место для разговора: чат, эфир, разбор вопросов"] }
+      levels: ["Пишу без обратной связи", "Получаю реакции", "Отвечаю на комментарии", "Задаю аудитории вопросы", "Пишу посты по вопросам аудитории"],
+      tips: ["Откройте комментарии и реакции", "Отвечайте на каждый комментарий в первые сутки", "Задавайте в конце поста один вопрос", "Раз в месяц пишите пост по вопросам читателей"] }
   ];
   var N = AXES.length, MAX = 4;
 
@@ -394,6 +390,7 @@ footer a{color:var(--c-text-muted)}
       var row = document.createElement("div"); row.className = "sl";
       var top = document.createElement("div"); top.className = "sl-top";
       var lab = document.createElement("label"); lab.className = "sl-name"; lab.htmlFor = "r-" + ax.id; lab.textContent = ax.name;
+      if (ax.hint) { var hn = document.createElement("span"); hn.className = "sl-hint"; hn.textContent = ax.hint; lab.appendChild(hn); }
       var val = document.createElement("span"); val.className = "sl-val"; val.setAttribute("aria-hidden", "true");
       top.appendChild(lab); top.appendChild(val);
       var desc = document.createElement("p"); desc.className = "sl-desc"; desc.id = "d-" + ax.id;
@@ -474,6 +471,7 @@ footer a{color:var(--c-text-muted)}
   var resStrong = document.getElementById("res-strong"), resNext = document.getElementById("res-next");
   function renderResult() {
     var r = computeResult();
+    document.getElementById("res-strong-title").textContent = r.strong && r.strong.length > 1 ? "Сильные стороны" : "Сильная сторона";
     resStrong.textContent = "";
     if (!r.strong) { resStrong.textContent = tp(EMPTY_STRONG); }
     else { var b = document.createElement("span"); b.className = "axis"; b.textContent = listNames(r.strong); resStrong.appendChild(b); }
@@ -557,7 +555,7 @@ footer a{color:var(--c-text-muted)}
       ctx.fillText("Цель через год", 342, 905);
     }
     var r = computeResult(), y = 990;
-    ctx.font = "700 24px 'PT Sans'"; ctx.fillStyle = C.muted; ctx.fillText("СИЛЬНАЯ СТОРОНА", 72, y);
+    ctx.font = "700 24px 'PT Sans'"; ctx.fillStyle = C.muted; ctx.fillText(r.strong && r.strong.length > 1 ? "СИЛЬНЫЕ СТОРОНЫ" : "СИЛЬНАЯ СТОРОНА", 72, y);
     ctx.font = "700 36px 'PT Sans'"; ctx.fillStyle = C.text;
     y = wrapText(ctx, r.strong ? listNames(r.strong) : EMPTY_STRONG, 72, y + 44, W - 144, 42, 2);
     ctx.font = "700 24px 'PT Sans'"; ctx.fillStyle = C.muted; ctx.fillText("СЛЕДУЮЩИЙ ШАГ", 72, y + 28);
@@ -599,9 +597,10 @@ footer a{color:var(--c-text-muted)}
   }
 
   /* ===== Исследование ===== */
-  var rsStatus = document.getElementById("rs-status");
+  var researchReady = Boolean(RESEARCH_FORM.url) && RESEARCH_FORM.now.length === N;
+  document.getElementById("rs-soon").hidden = researchReady;
+  document.getElementById("rs-action").hidden = !researchReady;
   document.getElementById("btn-research").addEventListener("click", function () {
-    if (!RESEARCH_FORM.url || RESEARCH_FORM.now.length !== N) { flash(rsStatus, "Сбор данных в разработке"); return; }
     var params = new URLSearchParams({ usp: "pp_url" });
     state.now.forEach(function (v, i) { params.append("entry." + RESEARCH_FORM.now[i], String(v)); });
     if (state.goal && RESEARCH_FORM.goal.length === N) state.goal.forEach(function (v, i) { params.append("entry." + RESEARCH_FORM.goal[i], String(v)); });
