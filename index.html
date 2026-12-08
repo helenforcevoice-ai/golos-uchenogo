@@ -95,11 +95,10 @@ main{padding:32px 0 48px}
 .sliders{padding:8px 16px}
 @media (min-width:900px){.sliders{padding:8px 20px}}
 .sl{padding:16px 0;border-top:1px solid var(--c-border)}
-.sl:first-child{border-top:0}
 .sl-top{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
 .sl-name{font-weight:700;font-size:1.05rem;margin:0}
 .sl-hint{display:block;font-weight:400;font-size:.85rem;color:var(--c-text-muted)}
-.sl-intro{margin:0 0 12px;font-size:.9rem;color:var(--c-text-muted)}
+.sl-intro{margin:0 0 16px;font-size:.95rem;color:var(--c-text)}
 .sl-val{font-weight:700;color:var(--c-gold);font-variant-numeric:tabular-nums;white-space:nowrap}
 .sl-desc{margin:0;color:var(--c-text)}
 .sl-goal{margin:4px 0 0;font-size:.875rem;color:var(--c-text-muted)}
@@ -157,7 +156,7 @@ footer a{color:var(--c-text-muted)}
   <div class="wrap">
     <div>
       <h1>Голос <span>ученого</span></h1>
-      <p>Семь критериев, две минуты: профиль публичного голоса, сильная сторона и следующий шаг</p>
+      <p>Семь критериев, две минуты: профиль публичного голоса,<br>сильная&nbsp;сторона и следующий&nbsp;шаг</p>
       <a class="btn btn-primary" href="#tool">Построить профиль</a>
       <p class="note">Ответы хранятся только на вашем устройстве</p>
     </div>
@@ -419,7 +418,7 @@ footer a{color:var(--c-text-muted)}
     r.val.textContent = v + " из 4";
     r.desc.textContent = tp(ax.levels[v]);
     if (state.mode === "goal" && state.goal[i] !== state.now[i]) { r.goal.textContent = tp("Сейчас: " + lcFirst(ax.levels[state.now[i]])); r.goal.hidden = false; }
-    else if (state.goal && state.goal[i] !== state.now[i]) { r.goal.textContent = tp("Цель через год: " + lcFirst(ax.levels[state.goal[i]])); r.goal.hidden = false; }
+    else if (state.goal && state.goal[i] > state.now[i]) { r.goal.textContent = tp("Цель через год: " + lcFirst(ax.levels[state.goal[i]])); r.goal.hidden = false; }
     else { r.goal.textContent = ""; r.goal.hidden = true; }
   }
   function tp(t) { var re = /(^|[\s(«])([А-Яа-яЁё]{1,2}) /g, prev; do { prev = t; t = t.replace(re, "$1$2\u00A0"); } while (t !== prev); return t; }
